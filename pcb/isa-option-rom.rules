@@ -1,0 +1,84 @@
+
+(rules PCB isa-option-rom
+  (snap_angle 
+    fortyfive_degree
+  )
+  (autoroute_settings
+    (fanout off)
+    (autoroute on)
+    (postroute on)
+    (vias on)
+    (via_costs 50)
+    (plane_via_costs 5)
+    (start_ripup_costs 100)
+    (start_pass_no 611)
+    (layer_rule F.Cu
+      (active on)
+      (preferred_direction horizontal)
+      (preferred_direction_trace_costs 1.0)
+      (against_preferred_direction_trace_costs 2.8)
+    )
+    (layer_rule B.Cu
+      (active on)
+      (preferred_direction vertical)
+      (preferred_direction_trace_costs 1.0)
+      (against_preferred_direction_trace_costs 1.5)
+    )
+  )
+  (rule
+    (width 200.0)
+    (clear 200.0)
+    (clear 100.0 (type smd_to_turn_gap))
+    (clear 50.0 (type smd_smd))
+  )
+  (padstack "Via[0-1]_600:300_um"
+    (shape
+      (circle F.Cu 600.0 0.0 0.0)
+    )
+    (shape
+      (circle B.Cu 600.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (via 
+    "Via[0-1]_600:300_um" "Via[0-1]_600:300_um" default
+  )
+  (via 
+    "Via[0-1]_600:300_um-kicad_default" "Via[0-1]_600:300_um" "kicad_default"
+  )
+  (via_rule
+    default "Via[0-1]_600:300_um"
+  )
+  (via_rule
+    "kicad_default" "Via[0-1]_600:300_um-kicad_default"
+  )
+  (class default
+    (clearance_class default)
+    (via_rule default)
+    (rule
+      (width 200.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class "kicad_default"
+    GND +5V BANK0 BANK1 "Net-(U1-P3)" "Net-(U1-P2)" A16 A19
+    A18 "Net-(U1-P=R)" A17 A15 D5 A2 A14 A8
+    "unconnected-(J3-IRQ6-PadB22)" "unconnected-(J3-IRQ7-PadB21)" A3 "unconnected-(J3-DRQ1-PadB18)" A9 "unconnected-(J3-TC-PadB27)" A6 "unconnected-(J3-DRQ3-PadB16)"
+    "unconnected-(J3-IO-PadA01)" "unconnected-(J3-IRQ5-PadB23)" "unconnected-(J3-OSC-PadB30)" A0 A5 A12 D3 A1
+    "unconnected-(J3-CLK-PadB20)" A7 "unconnected-(J3-INQ2-PadB04)" D2 ~{SMEMR} A10 "unconnected-(J3-ALE-PadB28)" D1
+    "unconnected-(J3--12V-PadB07)" "unconnected-(J3-~{SMEMW}-PadB11)" D0 "unconnected-(J3-~{REFRESH}-PadB19)" "unconnected-(J3-+12V-PadB09)" "unconnected-(J3-~{DACK1}-PadB17)" A4 "unconnected-(J3-~{DACK2}-PadB26)"
+    "unconnected-(J3-~{DACK3}-PadB15)" "unconnected-(J3-UNUSED-PadB08)" "unconnected-(J3-IO_READY-PadA10)" "unconnected-(J3-IRQ3-PadB25)" "unconnected-(J3--5V-PadB05)" "unconnected-(J3-RESET-PadB02)" "unconnected-(J3-DRQ2-PadB06)" "unconnected-(J3-IRQ4-PadB24)"
+    "unconnected-(J3-~{IOW}-PadB13)" A13 "unconnected-(J3-~{IOR}-PadB14)" A11 D4 D7 D6 "unconnected-(J3-AEN-PadA11)"
+    "unconnected-(U2-NC-Pad1)" "unconnected-(U2-NC-Pad30)"
+    (clearance_class "kicad_default")
+    (via_rule kicad_default)
+    (rule
+      (width 200.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+)
